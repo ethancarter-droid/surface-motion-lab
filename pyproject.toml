@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "surface-motion-lab"
+version = "0.1.0"
+description = "A local-first toolkit for reproducible video motion review."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+dependencies = ["opencv-python>=4.9.0", "Pillow>=10.0.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0.0"]
+
+[project.scripts]
+surface-motion-lab = "surface_motion_lab.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["surface_motion_lab*"]
